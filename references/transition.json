@@ -1,0 +1,19 @@
+{
+  "units":"mm",
+  "parts":[
+    {"id":"west","box":[600,120,100]},
+    {"id":"seat","box":[200,120,100],"origin":[600,0,0]},
+    {"id":"east","box":[500,120,100],"origin":[800,0,0]},
+    {"id":"deck1","box":[690,120,20],"origin":[0,0,180]},
+    {"id":"deck2","box":[590,120,20],"origin":[710,0,180]}
+  ],
+  "interfaces":[
+    {"id":"west-seat","a":"west","b":"seat","intent":"joint","window_mm":[550,-10,-5,650,130,105],"min_area_mm2":11500,"max_gap_mm":0.01,"evidence":"合成样件 A 面接"},
+    {"id":"seat-east","a":"seat","b":"east","intent":"joint","window_mm":[750,-10,-5,850,130,105],"min_area_mm2":11500,"max_gap_mm":0.01,"evidence":"合成样件 B 面接"},
+    {"id":"deck-gap","a":"deck1","b":"deck2","intent":"clearance","window_mm":[630,-10,170,770,130,220],"range_mm":[19.9,20.1],"evidence":"合成样件 C 设计净缝 20 mm"}
+  ],
+  "routes":[
+    {"id":"beam","start":"west","end":"east","links":["west-seat","seat-east"]},
+    {"id":"surface","start":"deck1","end":"deck2","links":["deck-gap"]}
+  ]
+}

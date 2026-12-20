@@ -1,0 +1,4 @@
+interface:
+  display_name: "SketchUp 工程实体与跨段检查"
+  short_description: "追踪跨段构件与支座接续，测量局部间隙和交叠，识别设计留缝与待核项"
+  default_prompt: "使用 $sketchup-solid-workflow 只读核查模型接续，按构件和位置报告接口实测值、路径结论及未核项。"

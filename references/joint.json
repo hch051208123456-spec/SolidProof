@@ -1,0 +1,19 @@
+{
+  "units": "mm",
+  "parts": [
+    {"id": "cross", "box": [100, 500, 100], "origin": [-50, -250, 0]},
+    {"id": "long", "box": [800, 80, 100], "origin": [-400, -40, 0]},
+    {"id": "tool", "box": [20, 20, 120], "origin": [-10, -10, -10]},
+    {"id": "grid", "union": ["cross", "long"], "subtract": ["tool"], "export": true},
+    {"id": "column", "box": [60, 70, 200], "origin": [200, -35, 100]},
+    {"id": "next", "box": [100, 80, 100], "origin": [405, -40, 0]}
+  ],
+  "checks": [
+    {"name":"梁体并合前搭接", "type":"lap", "a":"cross", "b":"long", "min_mm3":799999},
+    {"name":"柱脚落座", "type":"seat", "a":"column", "b":"grid", "max_gap_mm":0.01,
+     "max_overlap_mm3":0.01, "probe_mm":[0,0,-0.1], "min_probe_mm3":410},
+    {"name":"预留缝", "type":"clearance", "a":"grid", "b":"next", "min_mm":4.99, "max_mm":5.01},
+    {"name":"孔心", "type":"ray", "a":"grid", "start":[2,1,-20], "end":[2,1,130], "hits":0},
+    {"name":"孔侧母材", "type":"ray", "a":"grid", "start":[19,3,-20], "end":[19,3,130], "hits":2}
+  ]
+}
